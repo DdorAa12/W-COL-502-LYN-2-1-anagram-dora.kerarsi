@@ -1,8 +1,8 @@
 <?php
 
-$arg1 = $argv[1];
 
-function findana($arg1)
+
+function findana($arg1, $opt = 0)
 {
 
     $op = fopen("anagram-master-dictionnaire.txt", 'r');
@@ -48,4 +48,16 @@ function findana($arg1)
 
 }
 
-findana($arg1);
+$arg1 = $argv[1];
+$opt=0;
+if (isset($argv[2])) {
+    if ($argv[2] > strlen($arg1)) {
+        echo "Veuillez entrer un nombre correct";
+        return ;
+    }
+    else{
+        $opt = $argv[2];
+    }
+}
+
+findana($arg1 , $opt );
